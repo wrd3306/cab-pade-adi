@@ -6,15 +6,18 @@ authors:
   - family-names: Wang
     given-names: Ruidong
     affiliation: "School of Electrical and Information Engineering, North Minzu University, Yinchuan 750021, China"
-  - family-names: Han
-    given-names: Chao
-    affiliation: "School of Electrical and Information Engineering, North Minzu University, Yinchuan 750021, China"
-  - family-names: Wang
-    given-names: Zhibo
-    affiliation: "School of Electrical and Information Engineering, North Minzu University, Yinchuan 750021, China"
+    orcid: "https://orcid.org/0000-0003-0910-9726"
   - family-names: Wang
     given-names: Meiru
     affiliation: "School of Electrical and Information Engineering, North Minzu University, Yinchuan 750021, China"
+  - family-names: Han
+    given-names: Chao
+    affiliation: "School of Electrical and Information Engineering, North Minzu University, Yinchuan 750021, China"
+    orcid: "https://orcid.org/0009-0007-2835-8281"
+  - family-names: Jia
+    given-names: Xingning
+    affiliation: "School of Electronic and Electrical Engineering, Ningxia University, Yinchuan, People's Republic of China"
+    orcid: "https://orcid.org/0000-0002-2791-1408"
 version: 1.0
 date-released: 2026-12-18
 license: MIT

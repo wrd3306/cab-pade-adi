@@ -1,0 +1,723 @@
+{
+ "config": {
+  "f_Hz": 1000000000.0,
+  "k0": 20.943951023931955,
+  "dz": 0.05,
+  "Nz": 2000,
+  "dx": 0.125,
+  "dy": 5.0,
+  "theta_deg": 20.0,
+  "nsteps_burst": 25,
+  "bursts": 3,
+  "rest_s": 0.7,
+  "single_thread": true,
+  "band_deg": [
+   5.0,
+   30.0
+  ],
+  "delta": 0.001,
+  "timing_protocol": "each closure in its own fresh process; warm-up discarded; minimum of three 25-step bursts separated by a 0.7 s rest; single-threaded BLAS",
+  "note": "One grid, one harness.  'full' is the production 3-D march: y sweep + boundary update + z sweep + refraction, all N_y lines.  solve_banded factors the z matrix on every call (once per step, per line and per pole); no factor is reused across steps.  'z_sweep_only' and 'y_sweep_only' are the corresponding blocks of the same 3-D march, all lines, both poles.  'isolated_lu' is one line, one pole.  'old_2d' is the single-column PE2D/PE2DCAB march that produced the old Table V numbers; PE2DCAB rebuilds its m-band matrix inside every step, which is the construction overhead.  The machine throttles under sustained load, so every closure is measured in a fresh process."
+ },
+ "full": {
+  "tuned_ghost_Ny16": {
+   "kind": "tuned_ghost",
+   "Ny": 16,
+   "mode": "full",
+   "ms_per_step_min": 4.0809440007433295,
+   "ms_per_step_median": 4.101884001865983,
+   "bursts_ms": [
+    4.0809440007433295,
+    4.120320002548397,
+    4.101884001865983
+   ],
+   "ratio_to_ghost": 0.9856438434477952
+  },
+  "ghost_Ny16": {
+   "kind": "ghost",
+   "Ny": 16,
+   "mode": "full",
+   "ms_per_step_min": 4.140384001657367,
+   "ms_per_step_median": 4.173335996456444,
+   "bursts_ms": [
+    4.2182959988713264,
+    4.140384001657367,
+    4.173335996456444
+   ],
+   "ratio_to_ghost": 1.0
+  },
+  "cab2_Ny16": {
+   "kind": "cab2",
+   "Ny": 16,
+   "mode": "full",
+   "ms_per_step_min": 6.622260003350675,
+   "ms_per_step_median": 7.352395998314023,
+   "bursts_ms": [
+    6.622260003350675,
+    7.352395998314023,
+    7.60474800132215
+   ],
+   "ratio_to_ghost": 1.5994313572605416
+  },
+  "cab4_Ny16": {
+   "kind": "cab4",
+   "Ny": 16,
+   "mode": "full",
+   "ms_per_step_min": 8.678236003033817,
+   "ms_per_step_median": 8.697255998849869,
+   "bursts_ms": [
+    9.661787999793887,
+    8.697255998849869,
+    8.678236003033817
+   ],
+   "ratio_to_ghost": 2.0959978590294956
+  },
+  "cab6_Ny16": {
+   "kind": "cab6",
+   "Ny": 16,
+   "mode": "full",
+   "ms_per_step_min": 9.214471997693181,
+   "ms_per_step_median": 10.255860001780093,
+   "bursts_ms": [
+    9.214471997693181,
+    10.462663997896016,
+    10.255860001780093
+   ],
+   "ratio_to_ghost": 2.2255114486976795
+  },
+  "cap80_Ny16": {
+   "kind": "cap80",
+   "Ny": 16,
+   "mode": "full",
+   "ms_per_step_min": 4.552323999814689,
+   "ms_per_step_median": 4.586160001344979,
+   "bursts_ms": [
+    4.778080000542104,
+    4.552323999814689,
+    4.586160001344979
+   ],
+   "ratio_to_ghost": 1.0994931866204742
+  },
+  "cap100_Ny16": {
+   "kind": "cap100",
+   "Ny": 16,
+   "mode": "full",
+   "ms_per_step_min": 4.482056000269949,
+   "ms_per_step_median": 4.517911998555064,
+   "bursts_ms": [
+    4.482056000269949,
+    4.517911998555064,
+    4.936256003566086
+   ],
+   "ratio_to_ghost": 1.0825218140336292
+  },
+  "ghost_Ny64": {
+   "kind": "ghost",
+   "Ny": 64,
+   "mode": "full",
+   "ms_per_step_min": 21.857276000082493,
+   "ms_per_step_median": 22.277068002149463,
+   "bursts_ms": [
+    23.347844001837075,
+    21.857276000082493,
+    22.277068002149463
+   ],
+   "ratio_to_ghost": 1.0
+  },
+  "cab2_Ny64": {
+   "kind": "cab2",
+   "Ny": 64,
+   "mode": "full",
+   "ms_per_step_min": 31.723499996587634,
+   "ms_per_step_median": 31.90904399845749,
+   "bursts_ms": [
+    31.723499996587634,
+    32.07430799957365,
+    31.90904399845749
+   ],
+   "ratio_to_ghost": 1.4513931194567844
+  },
+  "cab4_Ny64": {
+   "kind": "cab4",
+   "Ny": 64,
+   "mode": "full",
+   "ms_per_step_min": 35.768752000294626,
+   "ms_per_step_median": 36.271644001826644,
+   "bursts_ms": [
+    36.360860001295805,
+    36.271644001826644,
+    35.768752000294626
+   ],
+   "ratio_to_ghost": 1.6364688811249686
+  },
+  "cab6_Ny64": {
+   "kind": "cab6",
+   "Ny": 64,
+   "mode": "full",
+   "ms_per_step_min": 39.9521639989689,
+   "ms_per_step_median": 40.280083999969065,
+   "bursts_ms": [
+    39.9521639989689,
+    40.280083999969065,
+    40.74144800193608
+   ],
+   "ratio_to_ghost": 1.827865649810073
+  },
+  "cap80_Ny64": {
+   "kind": "cap80",
+   "Ny": 64,
+   "mode": "full",
+   "ms_per_step_min": 18.743656002916396,
+   "ms_per_step_median": 19.03480399865657,
+   "bursts_ms": [
+    19.04419200029224,
+    19.03480399865657,
+    18.743656002916396
+   ],
+   "ratio_to_ghost": 0.8575476652646769
+  },
+  "cap100_Ny64": {
+   "kind": "cap100",
+   "Ny": 64,
+   "mode": "full",
+   "ms_per_step_min": 19.394443999044597,
+   "ms_per_step_median": 19.80636399704963,
+   "bursts_ms": [
+    19.394443999044597,
+    20.02548399847001,
+    19.80636399704963
+   ],
+   "ratio_to_ghost": 0.8873220980954534
+  }
+ },
+ "z_sweep_only": {
+  "ghost_Ny16": {
+   "kind": "ghost",
+   "Ny": 16,
+   "mode": "z",
+   "ms_per_step_min": 2.4307666695676744,
+   "ms_per_step_median": 2.863623333784441,
+   "us_per_line_step_min": 151.92291684797965,
+   "us_per_line_step_median": 178.97645836152756,
+   "bursts_us_per_line": [
+    182.43229157330157,
+    178.97645836152756,
+    151.92291684797965
+   ],
+   "ratio_to_ghost": 1.0
+  },
+  "cab2_Ny16": {
+   "kind": "cab2",
+   "Ny": 16,
+   "mode": "z",
+   "ms_per_step_min": 5.07094666439419,
+   "ms_per_step_median": 5.193419998977333,
+   "us_per_line_step_min": 316.93416652463685,
+   "us_per_line_step_median": 324.58874993608333,
+   "bursts_us_per_line": [
+    324.58874993608333,
+    316.93416652463685,
+    368.10729167579365
+   ],
+   "ratio_to_ghost": 2.086151142304451
+  },
+  "cab4_Ny16": {
+   "kind": "cab4",
+   "Ny": 16,
+   "mode": "z",
+   "ms_per_step_min": 5.812916667976727,
+   "ms_per_step_median": 6.02663333217303,
+   "us_per_line_step_min": 363.3072917485454,
+   "us_per_line_step_median": 376.66458326081437,
+   "bursts_us_per_line": [
+    399.6464583906345,
+    363.3072917485454,
+    376.66458326081437
+   ],
+   "ratio_to_ghost": 2.39139228818313
+  },
+  "cab6_Ny16": {
+   "kind": "cab6",
+   "Ny": 16,
+   "mode": "z",
+   "ms_per_step_min": 7.062883329732965,
+   "ms_per_step_median": 7.1013566688634455,
+   "us_per_line_step_min": 441.4302081083103,
+   "us_per_line_step_median": 443.83479180396535,
+   "bursts_us_per_line": [
+    441.4302081083103,
+    443.83479180396535,
+    457.5314582325518
+   ],
+   "ratio_to_ghost": 2.9056196212321517
+  },
+  "cap80_Ny16": {
+   "kind": "cap80",
+   "Ny": 16,
+   "mode": "z",
+   "ms_per_step_min": 2.1657699990707138,
+   "ms_per_step_median": 2.2606966667808592,
+   "us_per_line_step_min": 135.3606249419196,
+   "us_per_line_step_median": 141.2935416738037,
+   "bursts_us_per_line": [
+    135.3606249419196,
+    144.5412499985347,
+    141.2935416738037
+   ],
+   "ratio_to_ghost": 0.8909822675229903
+  },
+  "cap100_Ny16": {
+   "kind": "cap100",
+   "Ny": 16,
+   "mode": "z",
+   "ms_per_step_min": 2.5966500009720526,
+   "ms_per_step_median": 2.6860400025422373,
+   "us_per_line_step_min": 162.29062506075329,
+   "us_per_line_step_median": 167.87750015888983,
+   "bursts_us_per_line": [
+    167.87750015888983,
+    194.7552084554142,
+    162.29062506075329
+   ],
+   "ratio_to_ghost": 1.0682432145714262
+  },
+  "ghost_Ny64": {
+   "kind": "ghost",
+   "Ny": 64,
+   "mode": "z",
+   "ms_per_step_min": 9.789400000590831,
+   "ms_per_step_median": 9.917706666359058,
+   "us_per_line_step_min": 152.95937500923174,
+   "us_per_line_step_median": 154.96416666186028,
+   "bursts_us_per_line": [
+    154.96416666186028,
+    152.95937500923174,
+    156.99114580153642
+   ],
+   "ratio_to_ghost": 1.0
+  },
+  "cab2_Ny64": {
+   "kind": "cab2",
+   "Ny": 64,
+   "mode": "z",
+   "ms_per_step_min": 19.91478333172078,
+   "ms_per_step_median": 19.954466664542753,
+   "us_per_line_step_min": 311.1684895581372,
+   "us_per_line_step_median": 311.7885416334805,
+   "bursts_us_per_line": [
+    311.7885416334805,
+    311.1684895581372,
+    320.0876042077046
+   ],
+   "ratio_to_ghost": 2.0343211361798312
+  },
+  "cab4_Ny64": {
+   "kind": "cab4",
+   "Ny": 64,
+   "mode": "z",
+   "ms_per_step_min": 23.976880001525085,
+   "ms_per_step_median": 23.99419666811203,
+   "us_per_line_step_min": 374.63875002382946,
+   "us_per_line_step_median": 374.90932293925044,
+   "bursts_us_per_line": [
+    392.4247916681149,
+    374.63875002382946,
+    374.90932293925044
+   ],
+   "ratio_to_ghost": 2.4492696181663822
+  },
+  "cab6_Ny64": {
+   "kind": "cab6",
+   "Ny": 64,
+   "mode": "z",
+   "ms_per_step_min": 28.59801333397627,
+   "ms_per_step_median": 28.755046663961064,
+   "us_per_line_step_min": 446.8439583433792,
+   "us_per_line_step_median": 449.2976041243916,
+   "bursts_us_per_line": [
+    449.2976041243916,
+    446.8439583433792,
+    459.3956770501488
+   ],
+   "ratio_to_ghost": 2.9213244256287676
+  },
+  "cap80_Ny64": {
+   "kind": "cap80",
+   "Ny": 64,
+   "mode": "z",
+   "ms_per_step_min": 9.397136668364206,
+   "ms_per_step_median": 9.491509998527667,
+   "us_per_line_step_min": 146.83026044319072,
+   "us_per_line_step_median": 148.3048437269948,
+   "bursts_us_per_line": [
+    146.83026044319072,
+    148.3048437269948,
+    157.46687501329384
+   ],
+   "ratio_to_ghost": 0.9599297881174587
+  },
+  "cap100_Ny64": {
+   "kind": "cap100",
+   "Ny": 64,
+   "mode": "z",
+   "ms_per_step_min": 9.423910003776351,
+   "ms_per_step_median": 10.034856665879488,
+   "us_per_line_step_min": 147.24859380900548,
+   "us_per_line_step_median": 156.794635404367,
+   "bursts_us_per_line": [
+    147.24859380900548,
+    156.794635404367,
+    157.16343750682427
+   ],
+   "ratio_to_ghost": 0.9626647193094141
+  }
+ },
+ "y_sweep_only": {
+  "ghost_Ny16": {
+   "kind": "ghost",
+   "Ny": 16,
+   "mode": "y",
+   "ms_per_step_min": 1.6894100001081824,
+   "ms_per_step_median": 1.7878200005119045,
+   "us_per_line_step_min": 105.5881250067614,
+   "us_per_line_step_median": 111.73875003199403,
+   "bursts_us_per_line": [
+    126.38437498632508,
+    111.73875003199403,
+    105.5881250067614
+   ],
+   "ratio_to_ghost": 1.0
+  },
+  "cab2_Ny16": {
+   "kind": "cab2",
+   "Ny": 16,
+   "mode": "y",
+   "ms_per_step_min": 1.1422999979307253,
+   "ms_per_step_median": 1.6435833337406318,
+   "us_per_line_step_min": 71.39374987067033,
+   "us_per_line_step_median": 102.72395835878949,
+   "bursts_us_per_line": [
+    102.72395835878949,
+    71.39374987067033,
+    121.44187494413927
+   ],
+   "ratio_to_ghost": 0.6761532119838153
+  },
+  "cab4_Ny16": {
+   "kind": "cab4",
+   "Ny": 16,
+   "mode": "y",
+   "ms_per_step_min": 1.2371666651840012,
+   "ms_per_step_median": 1.9455499985876183,
+   "us_per_line_step_min": 77.32291657400008,
+   "us_per_line_step_median": 121.59687491172615,
+   "bursts_us_per_line": [
+    121.59687491172615,
+    77.32291657400008,
+    126.05895826709457
+   ],
+   "ratio_to_ghost": 0.7323069385790179
+  },
+  "cab6_Ny16": {
+   "kind": "cab6",
+   "Ny": 16,
+   "mode": "y",
+   "ms_per_step_min": 1.3259933330118656,
+   "ms_per_step_median": 1.871776666181783,
+   "us_per_line_step_min": 82.8745833132416,
+   "us_per_line_step_median": 116.98604163636143,
+   "bursts_us_per_line": [
+    82.8745833132416,
+    121.72645826164323,
+    116.98604163636143
+   ],
+   "ratio_to_ghost": 0.7848854528663586
+  },
+  "cap80_Ny16": {
+   "kind": "cap80",
+   "Ny": 16,
+   "mode": "y",
+   "ms_per_step_min": 1.542359997984022,
+   "ms_per_step_median": 1.89390000111113,
+   "us_per_line_step_min": 96.39749987400137,
+   "us_per_line_step_median": 118.36875006944562,
+   "bursts_us_per_line": [
+    96.39749987400137,
+    129.186041643455,
+    118.36875006944562
+   ],
+   "ratio_to_ghost": 0.9129577769074742
+  },
+  "cap100_Ny16": {
+   "kind": "cap100",
+   "Ny": 16,
+   "mode": "y",
+   "ms_per_step_min": 1.3558933317350845,
+   "ms_per_step_median": 1.9407633342780173,
+   "us_per_line_step_min": 84.74333323344278,
+   "us_per_line_step_median": 121.29770839237608,
+   "bursts_us_per_line": [
+    141.80958338935548,
+    121.29770839237608,
+    84.74333323344278
+   ],
+   "ratio_to_ghost": 0.8025839385633203
+  },
+  "ghost_Ny64": {
+   "kind": "ghost",
+   "Ny": 64,
+   "mode": "y",
+   "ms_per_step_min": 8.489303333529582,
+   "ms_per_step_median": 8.569523335124055,
+   "us_per_line_step_min": 132.64536458639972,
+   "us_per_line_step_median": 133.89880211131336,
+   "bursts_us_per_line": [
+    132.64536458639972,
+    133.89880211131336,
+    135.93234374032667
+   ],
+   "ratio_to_ghost": 1.0
+  },
+  "cab2_Ny64": {
+   "kind": "cab2",
+   "Ny": 64,
+   "mode": "y",
+   "ms_per_step_min": 8.151503334132334,
+   "ms_per_step_median": 8.428123333336165,
+   "us_per_line_step_min": 127.36723959581771,
+   "us_per_line_step_median": 131.68942708337758,
+   "bursts_us_per_line": [
+    127.36723959581771,
+    139.10083337880982,
+    131.68942708337758
+   ],
+   "ratio_to_ghost": 0.9602087490426848
+  },
+  "cab4_Ny64": {
+   "kind": "cab4",
+   "Ny": 64,
+   "mode": "y",
+   "ms_per_step_min": 8.132873335853219,
+   "ms_per_step_median": 8.320773334708065,
+   "us_per_line_step_min": 127.07614587270655,
+   "us_per_line_step_median": 130.0120833548135,
+   "bursts_us_per_line": [
+    127.07614587270655,
+    131.09520829554336,
+    130.0120833548135
+   ],
+   "ratio_to_ghost": 0.9580142228787376
+  },
+  "cab6_Ny64": {
+   "kind": "cab6",
+   "Ny": 64,
+   "mode": "y",
+   "ms_per_step_min": 7.840839998486142,
+   "ms_per_step_median": 8.555666667719683,
+   "us_per_line_step_min": 122.51312497634596,
+   "us_per_line_step_median": 133.68229168312004,
+   "bursts_us_per_line": [
+    133.68229168312004,
+    133.88968751921007,
+    122.51312497634596
+   ],
+   "ratio_to_ghost": 0.9236140694275522
+  },
+  "cap80_Ny64": {
+   "kind": "cap80",
+   "Ny": 64,
+   "mode": "y",
+   "ms_per_step_min": 8.694326668046415,
+   "ms_per_step_median": 8.844193331121156,
+   "us_per_line_step_min": 135.84885418822523,
+   "us_per_line_step_median": 138.19052079876806,
+   "bursts_us_per_line": [
+    135.84885418822523,
+    138.19052079876806,
+    138.44598955377782
+   ],
+   "ratio_to_ghost": 1.0241507844003013
+  },
+  "cap100_Ny64": {
+   "kind": "cap100",
+   "Ny": 64,
+   "mode": "y",
+   "ms_per_step_min": 8.38444666393722,
+   "ms_per_step_median": 8.436563335514316,
+   "us_per_line_step_min": 131.00697912401907,
+   "us_per_line_step_median": 131.8213021174112,
+   "bursts_us_per_line": [
+    131.8213021174112,
+    142.72697917476762,
+    131.00697912401907
+   ],
+   "ratio_to_ghost": 0.9876483775555271
+  }
+ },
+ "isolated_lu": {
+  "ghost": {
+   "kind": "ghost",
+   "bandwidth": [
+    1,
+    1
+   ],
+   "Nz": 2000,
+   "us_per_solve": 57.289749966003,
+   "ratio_to_ghost": 1.0,
+   "factor_us": 66.7384997359477,
+   "solve_only_us": 105.39899958530441,
+   "band_bytes": 96000
+  },
+  "cab2": {
+   "kind": "cab2",
+   "bandwidth": [
+    2,
+    1
+   ],
+   "Nz": 2000,
+   "us_per_solve": 142.25849969079718,
+   "ratio_to_ghost": 2.4831405229594563,
+   "factor_us": 74.848999211099,
+   "solve_only_us": 116.47849984001368,
+   "band_bytes": 128000
+  },
+  "cab4": {
+   "kind": "cab4",
+   "bandwidth": [
+    4,
+    1
+   ],
+   "Nz": 2000,
+   "us_per_solve": 170.35150027368218,
+   "ratio_to_ghost": 2.973507483882763,
+   "factor_us": 59.69100049696863,
+   "solve_only_us": 109.25650014542043,
+   "band_bytes": 192000
+  },
+  "cab6": {
+   "kind": "cab6",
+   "bandwidth": [
+    6,
+    1
+   ],
+   "Nz": 2000,
+   "us_per_solve": 200.11224987683818,
+   "ratio_to_ghost": 3.4929852197921822,
+   "factor_us": 69.33300057426095,
+   "solve_only_us": 124.99399977969006,
+   "band_bytes": 256000
+  },
+  "cap80": {
+   "kind": "cap80",
+   "bandwidth": [
+    1,
+    1
+   ],
+   "Nz": 2080,
+   "us_per_solve": 58.66350053111091,
+   "ratio_to_ghost": 1.0239789939024542,
+   "factor_us": 69.0709991613403,
+   "solve_only_us": 110.89700012234971,
+   "band_bytes": 99840
+  },
+  "cap100": {
+   "kind": "cap100",
+   "bandwidth": [
+    1,
+    1
+   ],
+   "Nz": 2100,
+   "us_per_solve": 59.13175002206117,
+   "ratio_to_ghost": 1.0321523493670552,
+   "factor_us": 70.28025022009388,
+   "solve_only_us": 110.74150126660243,
+   "band_bytes": 100800
+  }
+ },
+ "memory_bytes_per_line": {
+  "ghost": 96000,
+  "cab2": 128000,
+  "cab4": 192000,
+  "cab6": 256000,
+  "cap80": 99840,
+  "cap100": 100800,
+  "dtn_coef_128": 2048,
+  "dtn_history_5deg_8230": 526720,
+  "field_and_rhs_common": 64000,
+  "note": "banded z matrix, complex128; ghost/cap tridiagonal, CAB (m+2) x N_z; the field and right-hand side (2 x 32 kB) are common to all rows.  DtN history is 4 x N_steps x 16 bytes per line (four histories, two poles x in/out) and grows with range; at 5 deg the run is 8230 steps."
+ },
+ "old_2d": {
+  "ghost": {
+   "kind": "ghost",
+   "ms_per_step": 0.14853100175969303
+  },
+  "tuned_ghost": {
+   "kind": "tuned_ghost",
+   "ms_per_step": 0.14422899577766657
+  },
+  "cab2": {
+   "kind": "cab2",
+   "ms_per_step": 1.474733001086861,
+   "build_us_per_call": 558.3874750009272,
+   "build_ms_per_step_two_poles": 1.1167749500018544
+  },
+  "cab4": {
+   "kind": "cab4",
+   "ms_per_step": 1.5489019989036024,
+   "build_us_per_call": 562.9155250207987,
+   "build_ms_per_step_two_poles": 1.1258310500415973
+  },
+  "cab6": {
+   "kind": "cab6",
+   "ms_per_step": 1.8133029993623495,
+   "build_us_per_call": 559.9486499850173,
+   "build_ms_per_step_two_poles": 1.1198972999700345
+  },
+  "cap80": {
+   "kind": "cap80",
+   "ms_per_step": 0.20428400253877044
+  },
+  "cap100": {
+   "kind": "cap100",
+   "ms_per_step": 0.20430299686267972
+  },
+  "dtn": {
+   "kind": "dtn",
+   "ms_per_step": 0.16187400091439486
+  }
+ },
+ "dtn_equivalent": {
+  "per_line_increment_ms": 0.013342999154701829,
+  "method": "ghost full step + N_y * (2-D DtN step - 2-D ghost step); the FIR row acts per cross-range line and leaves the y sweep unchanged",
+  "full_ms_per_step": {
+   "Ny16": 4.353871988132596,
+   "Ny64": 22.71122794598341
+  }
+ },
+ "reflection": {
+  "5": {
+   "ghost": 0.8399431212224786,
+   "tuned_ghost": 0.40262582221865517,
+   "cab2": 0.09454911967375478,
+   "cab4": 0.005777349303254057,
+   "cab6": 0.0005166108314810182,
+   "cap80": 0.1174642785232255,
+   "cap100": 0.12156299723055541,
+   "dtn": 0.057923367804946675
+  },
+  "30": {
+   "ghost": 0.35370648822730083,
+   "tuned_ghost": 0.4015811706161266,
+   "cab2": 0.08816349883683045,
+   "cab4": 0.003990048322579856,
+   "cab6": 0.00018542774584495765,
+   "cap80": 0.00016939949930456312,
+   "cap100": 8.913479554271305e-05,
+   "dtn": 0.00209087817263014
+  }
+ },
+ "wall_s": {
+  "total": 205.80787467956543
+ },
+ "reflection_source": "measured beam reflection on the 10 m-waist beam: exp35 (ghost, CAB, DtN), exp40 (tuned ghost, CAB m=2), exp41 (cap 80), exp9 (cap 100); closed-form values are in exp40_baselines.json"
+}

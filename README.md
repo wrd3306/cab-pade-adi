@@ -1,11 +1,11 @@
-# jmmct-cab-pade-adi
+# cab-pade-adi
 
 Solver, experiment scripts, data records and figures for a compact absorbing
 boundary (CAB) in split-step Padé alternating-direction-implicit
 parabolic-equation (ADI-PE) schemes.  The repository accompanies the paper
 *A Compact Absorbing Boundary for Split-Step Padé ADI Parabolic-Equation
-Schemes: Discrete Reflection Law and a Local Design* (Ruidong Wang, Meiru
-Wang, Chao Han, Xingning Jia).  The paper and supplementary material are
+Schemes: Discrete Reflection Law and a Local Design* (Ruidong Wang, Chao Han,
+Meiru Wang, Xingning Jia).  The paper and supplementary material are
 published separately and are not part of this repository.
 
 The solver and all experiments depend only on Python 3.13 and the standard

@@ -1,0 +1,92 @@
+{
+ "config": {
+  "f_Hz": 1000000000.0,
+  "k0": 20.943951023931955,
+  "dx": 0.125,
+  "dz": 0.05,
+  "Zmax_m": 100.0,
+  "Nz": 2000,
+  "note": "theta=20 deg for the per-step comparison; K=128,512,2048 for the tap scan, timed over the last 1000 of 4200 steps; full-history projection uses t(K)=a+bK."
+ },
+ "per_step": {
+  "ghost": {
+   "kind": "ghost",
+   "K": 128,
+   "theta": 20.0,
+   "nsteps": 400,
+   "wall_s": 0.05690860003232956,
+   "ms_per_step": 0.1422715000808239
+  },
+  "cab4": {
+   "kind": "cab4",
+   "K": 128,
+   "theta": 20.0,
+   "nsteps": 400,
+   "wall_s": 0.6115247000707313,
+   "ms_per_step": 1.5288117501768284
+  },
+  "cab6": {
+   "kind": "cab6",
+   "K": 128,
+   "theta": 20.0,
+   "nsteps": 400,
+   "wall_s": 0.7605949999997392,
+   "ms_per_step": 1.901487499999348
+  },
+  "dtn": {
+   "kind": "dtn",
+   "K": 128,
+   "theta": 20.0,
+   "nsteps": 400,
+   "wall_s": 0.06194899999536574,
+   "ms_per_step": 0.15487249998841435
+  }
+ },
+ "taps": {
+  "128": {
+   "K": 128,
+   "nsteps": 4200,
+   "tail_steps": 1000,
+   "ms_per_step_tail": 0.15355670009739697,
+   "ms_per_step_total": 0.15260450001473405
+  },
+  "512": {
+   "K": 512,
+   "nsteps": 4200,
+   "tail_steps": 1000,
+   "ms_per_step_tail": 0.17150409996975213,
+   "ms_per_step_total": 0.17368609523622408
+  },
+  "2048": {
+   "K": 2048,
+   "nsteps": 4200,
+   "tail_steps": 1000,
+   "ms_per_step_tail": 0.26077699998859316,
+   "ms_per_step_total": 0.2360181904597474
+  }
+ },
+ "projection": {
+  "a_ms": 0.1446603500517086,
+  "b_ms_per_tap": 5.649432659993181e-05,
+  "theta5_full_history_s": 3.1040494421597815,
+  "theta5_mean_ms_per_step": 0.377162751173728,
+  "theta5_nsteps": 8230,
+  "theta20_full_history_s": 0.39671061974779076,
+  "theta20_mean_ms_per_step": 0.20056148622234113,
+  "theta20_nsteps": 1978,
+  "theta30_full_history_s": 0.2243512738830324,
+  "theta30_mean_ms_per_step": 0.17991280985006605,
+  "theta30_nsteps": 1247
+ },
+ "memory": {
+  "dtn_history_5deg_bytes_per_line": 526720,
+  "dtn_coef_128_bytes": 2048,
+  "cab4_band_bytes_per_line": 192000,
+  "cab6_band_bytes_per_line": 256000,
+  "ghost_band_bytes_per_line": 96000,
+  "field_bytes_per_line": 32000
+ },
+ "wall_s": {
+  "total": 3.898735523223877
+ }
+}

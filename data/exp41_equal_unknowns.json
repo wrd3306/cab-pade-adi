@@ -1,0 +1,306 @@
+{
+ "config": {
+  "f_Hz": 1000000000.0,
+  "k0": 20.943951023931955,
+  "dz": 0.05,
+  "dx": 10.0,
+  "duct_m": 30.0,
+  "duct_strength_M_units": 50.0,
+  "z_antenna_m": 10.0,
+  "waist_m": 8.0,
+  "alpha_rule": "alpha=k0 for the ghost row",
+  "cap_atten_neper": 12.0
+ },
+ "notes": [
+  "N_tot is the total number of vertical rows (physical + cap).",
+  "CAB m=4 adds no row; the equal-unknowns partner of an N_c-row cap is the CAB on N_tot physical rows.",
+  "The reference is the odd-extended SSFT on a taller domain and does not use the ADI marcher.",
+  "Core mask: z <= 40 m and reference loss > -40 dB; full mask: z <= 100 m and reference loss > -40 dB."
+ ],
+ "equal_unknowns": {
+  "N2080_5km": {
+   "N2080_ghost": {
+    "boundary": "ghost",
+    "m": null,
+    "Ntot": 2080,
+    "Nz_phys": 2080,
+    "ncap": 0,
+    "top_phys_m": 103.95,
+    "rms_core_dB": 1.3871624660039972,
+    "rms_full_dB": 2.2834229946915827,
+    "power_ratio": 0.9985923139252404,
+    "max_amp_final": 0.8168442520294662,
+    "wall_s": 0.07443451881408691,
+    "nsteps": 500
+   },
+   "N2080_cab2": {
+    "boundary": "cab",
+    "m": 2,
+    "Ntot": 2080,
+    "Nz_phys": 2080,
+    "ncap": 0,
+    "top_phys_m": 103.95,
+    "rms_core_dB": 0.5365655586339523,
+    "rms_full_dB": 0.87128494235141,
+    "power_ratio": 0.996272674941285,
+    "max_amp_final": 0.8037694078374893,
+    "wall_s": 0.7638585567474365,
+    "nsteps": 500
+   },
+   "N2080_cab4": {
+    "boundary": "cab",
+    "m": 4,
+    "Ntot": 2080,
+    "Nz_phys": 2080,
+    "ncap": 0,
+    "top_phys_m": 103.95,
+    "rms_core_dB": 0.4780830947846073,
+    "rms_full_dB": 0.6797236368234532,
+    "power_ratio": 0.9959217867129354,
+    "max_amp_final": 0.8019902064299992,
+    "wall_s": 0.7982840538024902,
+    "nsteps": 500
+   },
+   "N2080_cab6": {
+    "boundary": "cab",
+    "m": 6,
+    "Ntot": 2080,
+    "Nz_phys": 2080,
+    "ncap": 0,
+    "top_phys_m": 103.95,
+    "rms_core_dB": 0.46798549203176293,
+    "rms_full_dB": 0.6232764805290194,
+    "power_ratio": 0.9958500502345351,
+    "max_amp_final": 0.8014187192173683,
+    "wall_s": 0.857039213180542,
+    "nsteps": 500
+   },
+   "N2080_cap20": {
+    "boundary": "cap",
+    "m": null,
+    "Ntot": 2080,
+    "Nz_phys": 2060,
+    "ncap": 20,
+    "top_phys_m": 102.95,
+    "rms_core_dB": 1.5861219931602728,
+    "rms_full_dB": 30.59337344300095,
+    "power_ratio": 9668856.41753104,
+    "max_amp_final": 9029.660074645211,
+    "wall_s": 0.09630489349365234,
+    "nsteps": 500
+   },
+   "N2080_cap40": {
+    "boundary": "cap",
+    "m": null,
+    "Ntot": 2080,
+    "Nz_phys": 2040,
+    "ncap": 40,
+    "top_phys_m": 101.95,
+    "rms_core_dB": 0.7428951232066546,
+    "rms_full_dB": 1.3054767979418838,
+    "power_ratio": 0.997251733149256,
+    "max_amp_final": 0.8033110992879116,
+    "wall_s": 0.09581470489501953,
+    "nsteps": 500
+   },
+   "N2080_cap80": {
+    "boundary": "cap",
+    "m": null,
+    "Ntot": 2080,
+    "Nz_phys": 2000,
+    "ncap": 80,
+    "top_phys_m": 99.95,
+    "rms_core_dB": 0.5439648839980948,
+    "rms_full_dB": 0.9815560439962076,
+    "power_ratio": 0.996385689685972,
+    "max_amp_final": 0.8040087349928894,
+    "wall_s": 0.09616279602050781,
+    "nsteps": 500
+   }
+  },
+  "N2080_50km": {
+   "N2080_ghost": {
+    "boundary": "ghost",
+    "m": null,
+    "Ntot": 2080,
+    "Nz_phys": 2080,
+    "ncap": 0,
+    "top_phys_m": 103.95,
+    "rms_core_dB": 2.887418611966082,
+    "rms_full_dB": 5.7670988182133085,
+    "power_ratio": 0.9870150054345027,
+    "max_amp_final": 0.7916708669404079,
+    "wall_s": 0.7476620674133301,
+    "nsteps": 5000
+   },
+   "N2080_cab4": {
+    "boundary": "cab",
+    "m": 4,
+    "Ntot": 2080,
+    "Nz_phys": 2080,
+    "ncap": 0,
+    "top_phys_m": 103.95,
+    "rms_core_dB": 1.666442650980107,
+    "rms_full_dB": 4.29683787879728,
+    "power_ratio": 0.8815691438258293,
+    "max_amp_final": 0.7618715392459294,
+    "wall_s": 7.896616458892822,
+    "nsteps": 5000
+   },
+   "N2080_cap80": {
+    "boundary": "cap",
+    "m": null,
+    "Ntot": 2080,
+    "Nz_phys": 2000,
+    "ncap": 80,
+    "top_phys_m": 99.95,
+    "rms_core_dB": 3.352827982569306,
+    "rms_full_dB": 5.940329194920836,
+    "power_ratio": 0.9894029388562112,
+    "max_amp_final": 0.7916640856561638,
+    "wall_s": 0.9686143398284912,
+    "nsteps": 5000
+   }
+  },
+  "N8080_5km": {
+   "N8080_ghost": {
+    "boundary": "ghost",
+    "m": null,
+    "Ntot": 8080,
+    "Nz_phys": 8080,
+    "ncap": 0,
+    "top_phys_m": 403.95000000000005,
+    "rms_core_dB": 0.465528614617209,
+    "rms_full_dB": 0.5893357398963724,
+    "power_ratio": 0.9996282415083472,
+    "max_amp_final": 0.8009985246699196,
+    "wall_s": 0.3382599353790283,
+    "nsteps": 500
+   },
+   "N8080_cab4": {
+    "boundary": "cab",
+    "m": 4,
+    "Ntot": 8080,
+    "Nz_phys": 8080,
+    "ncap": 0,
+    "top_phys_m": 403.95000000000005,
+    "rms_core_dB": 0.4655286146175047,
+    "rms_full_dB": 0.589335739896982,
+    "power_ratio": 0.9990767241899252,
+    "max_amp_final": 0.800998524669486,
+    "wall_s": 3.4333837032318115,
+    "nsteps": 500
+   },
+   "N8080_cap80": {
+    "boundary": "cap",
+    "m": null,
+    "Ntot": 8080,
+    "Nz_phys": 8000,
+    "ncap": 80,
+    "top_phys_m": 399.95000000000005,
+    "rms_core_dB": 0.46552861461695305,
+    "rms_full_dB": 0.5893357398964457,
+    "power_ratio": 0.9990551998317617,
+    "max_amp_final": 0.8009985246700895,
+    "wall_s": 0.31239986419677734,
+    "nsteps": 500
+   }
+  }
+ },
+ "reflection": {
+  "cap80_5": {
+   "theta": 5,
+   "R_meas": 0.1174642785232255,
+   "power_res": 0.013797856728981895,
+   "nsteps": 8230
+  },
+  "cap80_15": {
+   "theta": 15,
+   "R_meas": 0.0018184878757397964,
+   "power_res": 3.3068981542126374e-06,
+   "nsteps": 2687
+  },
+  "cap80_30": {
+   "theta": 30,
+   "R_meas": 0.00016939949930456312,
+   "power_res": 2.8696190364636684e-08,
+   "nsteps": 1247
+  },
+  "ghost_k0_5": {
+   "theta": 5,
+   "R_meas": 0.8399431212224786
+  },
+  "cab4_5": {
+   "theta": 5,
+   "R_meas": 0.005777349303254057
+  },
+  "cab2_5": {
+   "theta": 5,
+   "R_meas": 0.09454911967375478
+  },
+  "tuned_5": {
+   "theta": 5,
+   "R_meas": 0.40262582221865517
+  },
+  "ghost_k0_15": {
+   "theta": 15,
+   "R_meas": 0.5928396491172124
+  },
+  "cab4_15": {
+   "theta": 15,
+   "R_meas": 0.0020355685608829614
+  },
+  "cab2_15": {
+   "theta": 15,
+   "R_meas": 0.07385269226853962
+  },
+  "tuned_15": {
+   "theta": 15,
+   "R_meas": 0.1130016752621341
+  },
+  "ghost_k0_30": {
+   "theta": 30,
+   "R_meas": 0.35370648822730083
+  },
+  "cab4_30": {
+   "theta": 30,
+   "R_meas": 0.003990048322579856
+  },
+  "cab2_30": {
+   "theta": 30,
+   "R_meas": 0.08816349883683045
+  },
+  "tuned_30": {
+   "theta": 30,
+   "R_meas": 0.4015811706161266
+  }
+ },
+ "wall_s": {
+  "total": 31.167394876480103
+ },
+ "reference": {
+  "zref_m": 300.0,
+  "Nz_ref": 6000,
+  "range_m": 5000.0,
+  "power_ratio": 0.9978027248980116,
+  "n_core": 794,
+  "n_full": 1994,
+  "wall_s": 0.9534215927124023
+ },
+ "reference_50km": {
+  "zref_m": 300.0,
+  "range_m": 50000.0,
+  "power_ratio": 0.9449122207648804,
+  "n_core": 798,
+  "n_full": 1998,
+  "wall_s": 9.068125486373901
+ },
+ "reference_8080": {
+  "zref_m": 600.0,
+  "range_m": 5000.0,
+  "power_ratio": 0.9989162993127426,
+  "n_core": 794,
+  "n_full": 1994,
+  "wall_s": 2.303877115249634
+ }
+}

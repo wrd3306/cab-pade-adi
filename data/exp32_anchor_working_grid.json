@@ -1,0 +1,167 @@
+{
+ "config": {
+  "f_Hz": 1000000000.0,
+  "k0": 20.943951023931955,
+  "dz": 0.05,
+  "dx": 0.05,
+  "k0_dz": 1.0471975511965979,
+  "points_per_wavelength": 5.999999999999999,
+  "H_m": 7.2,
+  "Nz": 145,
+  "z0_m": 3.6,
+  "waist_m": 1.2,
+  "theta_deg": 10.0,
+  "range_m": 42.0,
+  "nsteps": 840,
+  "pml_m": 3.0,
+  "sigma_max_over_k0": 1.0,
+  "cab_band_deg": [
+   5.0,
+   30.0
+  ],
+  "cab_m": 4,
+  "cab_design": "cab_grid_scaling.json, m=4, dz=0.05"
+ },
+ "design": {
+  "m": 4,
+  "maxR": 0.00398786941328349,
+  "maxR_dB": -47.985181430572446,
+  "c_re": [
+   -3.8168563851099138,
+   5.106541166656019,
+   -2.784104308728062,
+   0.4963841271758498
+  ],
+  "c_im": [
+   -1.023639667119124,
+   2.95465225278595,
+   -2.7933175154967578,
+   0.863499127016243
+  ],
+  "R_at_theta": {
+   "5": 0.00398786941328349,
+   "10": 0.0021611007529186922,
+   "15": 0.0020221026502532215,
+   "20": 0.0028669444646396837,
+   "25": 0.002793863599182546,
+   "30": 0.003931101284594578
+  }
+ },
+ "comparison": {
+  "1.8": {
+   "rms_cab_vs_fdfd_dB": 0.9412507099400672,
+   "n_points_cab": 103,
+   "rms_ghost_vs_fdfd_dB": 0.941795763520039,
+   "n_points_ghost": 103,
+   "rms_cap20_vs_fdfd_dB": 0.9413779747274397,
+   "n_points_cap20": 103,
+   "rms_cap40_vs_fdfd_dB": 0.9414226544028786,
+   "n_points_cap40": 103
+  },
+  "3.6": {
+   "rms_cab_vs_fdfd_dB": 1.8154828438531623,
+   "n_points_cab": 104,
+   "rms_ghost_vs_fdfd_dB": 1.8034016734534892,
+   "n_points_ghost": 104,
+   "rms_cap20_vs_fdfd_dB": 1.8176466290271929,
+   "n_points_cap20": 104,
+   "rms_cap40_vs_fdfd_dB": 1.8163627459389866,
+   "n_points_cap40": 104
+  },
+  "5.4": {
+   "rms_cab_vs_fdfd_dB": 2.4267619590932896,
+   "n_points_cab": 103,
+   "rms_ghost_vs_fdfd_dB": 2.3976519879940716,
+   "n_points_ghost": 103,
+   "rms_cap20_vs_fdfd_dB": 2.410215251250991,
+   "n_points_cap20": 103,
+   "rms_cap40_vs_fdfd_dB": 2.4211287456090886,
+   "n_points_cap40": 103
+  },
+  "7.2": {
+   "rms_cab_vs_fdfd_dB": 2.59450085012541,
+   "n_points_cab": 99,
+   "rms_ghost_vs_fdfd_dB": 2.5459319751196854,
+   "n_points_ghost": 99,
+   "rms_cap20_vs_fdfd_dB": 2.579894051935843,
+   "n_points_cap20": 99,
+   "rms_cap40_vs_fdfd_dB": 2.591587326736244,
+   "n_points_cap40": 99
+  },
+  "9": {
+   "rms_cab_vs_fdfd_dB": 2.586919965242322,
+   "n_points_cab": 95,
+   "rms_ghost_vs_fdfd_dB": 2.524756871683509,
+   "n_points_ghost": 95,
+   "rms_cap20_vs_fdfd_dB": 2.575882632286926,
+   "n_points_cap20": 95,
+   "rms_cap40_vs_fdfd_dB": 2.586289040880266,
+   "n_points_cap40": 95
+  },
+  "12": {
+   "rms_cab_vs_fdfd_dB": 2.5664675669751906,
+   "n_points_cab": 90,
+   "rms_ghost_vs_fdfd_dB": 2.5294106734094886,
+   "n_points_ghost": 90,
+   "rms_cap20_vs_fdfd_dB": 2.5656326305298456,
+   "n_points_cap20": 90,
+   "rms_cap40_vs_fdfd_dB": 2.567964541264606,
+   "n_points_cap40": 90
+  }
+ },
+ "residual": {
+  "fdfd": {
+   "power_res_physical": 0.008092645236109915,
+   "R_res": 0.08995913092126843,
+   "x_m": 42.0
+  },
+  "cab": {
+   "power_res": 0.019024812414522963,
+   "R_res": 0.137930462242838
+  },
+  "ghost": {
+   "power_res": 0.5095687907890384,
+   "R_res": 0.7138408721760322
+  },
+  "cap20": {
+   "power_res": 0.6035836435763651,
+   "R_res": 0.7769064574170851
+  },
+  "cap40": {
+   "power_res": 0.021465920863949745,
+   "R_res": 0.14651252801023448
+  },
+  "cab_predicted_R": 0.0021611007529186922,
+  "ghost_R_disc": 0.7054765649045304
+ },
+ "fdfd_diagnostics": {
+  "max_abs_physical": 1.000000000000262,
+  "argmax_x_m": 0.0,
+  "argmax_z_m": 3.6,
+  "max_abs_all": 1.000000000000262,
+  "argmax_all_x_m": 0.0
+ },
+ "fdfd_dispersion": {
+  "k0_dz": 1.0471975511965979,
+  "theta_deg": 10.0,
+  "ray_angle_deg": 11.902722408004555,
+  "ray_angle_error_deg": 1.9027224080045553,
+  "beam_displacement_m": {
+   "1.8": 0.06202025533075857,
+   "3.6": 0.12404051066151714,
+   "5.4": 0.18606076599227572,
+   "7.2": 0.24808102132303428,
+   "9": 0.31010127665379283,
+   "12": 0.4134683688717238
+  }
+ },
+ "wall_s": {
+  "fdfd": 14.002498149871826,
+  "total": 14.389476299285889
+ },
+ "mask": {
+  "z_min_m": 0.3,
+  "z_max_m": 7.1000000000000005,
+  "n_points": 136
+ }
+}

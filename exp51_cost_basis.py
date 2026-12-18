@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""exp51 -- one cost basis for every cost number quoted in the paper.
+"""exp51 -- one cost basis for every cost number quoted in the paper (D1).
 
-Three cost figures use different definitions: Table V (per range step and per
-cross-range line, 2-D single-column march), Section VI-F (full ADI step, all
-N_y lines, 3-D) and Table S4 (isolated banded LU).  This script measures all
-of them on one grid (N_z = 2000, 1 GHz, dz = 0.05 m, dx = 0.125 m, dy = 5 m),
-single-threaded, for the ghost row, the CAB (m = 2, 4, 6), an 80- and a
-100-row stretched cap, and the scalar DtN row:
+The review found three mutually inconsistent cost figures: Table V (per range
+step and per cross-range line, 2-D single-column march), Section VI-F (full
+ADI step, all N_y lines, 3-D) and Table S4 (isolated banded LU).  This script
+measures all of them on ONE grid (N_z = 2000, 1 GHz, dz = 0.05 m,
+dx = 0.125 m, dy = 5 m), single-threaded, for the ghost row, the CAB
+(m = 2, 4, 6), an 80- and a 100-row stretched cap, and the scalar DtN row:
 
   (a) full ADI step, all N_y lines, per range step  -- THE PRIMARY METRIC;
       measured for N_y = 16 and 64 with the production marchers
@@ -18,23 +18,25 @@ single-threaded, for the ghost row, the CAB (m = 2, 4, 6), an 80- and a
   (c) isolated banded LU, one line, one pole (solve_banded), with the
       factorization (zgbtrf) and triangular solve (zgbtrs) split out;
   (d) memory per cross-range line (banded z matrix, and history for the FIR);
-  (e) the 2-D single-column march (PE2D / PE2DCAB / PE2DStretched /
+  (e) the old 2-D single-column march (PE2D / PE2DCAB / PE2DStretched /
       PE2DDtN) for comparison.  PE2DCAB.step calls _build() twice per step
       (a Python loop over N_z that rebuilds the m-band matrix), which is the
-      construction overhead behind the per-line figure.
+      construction overhead that inflated the old "1.51 ms per line" figure.
 
 Timing protocol.  The machine throttles under sustained load: sequential
-timings drift by up to a factor 2 (ghost measured first at 21 ms/step, m=6
-last at 66 ms/step at N_y=64; m=6 alone and cool is 39--42 ms).  Every
-closure is therefore measured in its OWN fresh process (the driver invokes
-this script with --one), with a warm-up discarded and the minimum of three
-25-step bursts separated by a short rest.  Blocks and isolated solves use the
-same fresh-process burst protocol.  All numbers in one row of the definition
-table therefore come from the same cool state, and the component times add up
-to the full step.
+timings drift by up to a factor 2, which is where the old "1.5--3.1 times"
+came from (ghost measured first at 21 ms/step, m=6 last at 66 ms/step in
+exp36 at N_y=64; m=6 alone and cool is 39--42 ms).  Every closure is
+therefore measured in its OWN fresh process (the driver invokes this script
+with --one), with a warm-up discarded and the minimum of three 25-step bursts
+separated by a short rest.  Blocks and isolated solves use the same
+fresh-process burst protocol.  All numbers in one row of the definition table
+therefore come from the same cool state, and the component times add up to
+the full step.
 
-Output: ``data/exp51_cost_basis.json``,
-        ``figures/exp51_cost_basis.png/.pdf`` (used for Fig. 3(a))."""
+Output: output/data/exp51_cost_basis.json,
+        output/figures/exp51_cost_basis.png/.pdf (used for the new Fig. 3(a)).
+"""
 import os
 import sys
 import json
@@ -61,8 +63,8 @@ from pecore.cap import PE2DStretched
 from pecore.cap3d import PE3DStretched
 from pecore.dtn import build_kernel, PE2DDtN
 
-DAT = os.path.join(HERE, "data")
-FIG = os.path.join(HERE, "figures")
+DAT = os.path.join(HERE, "output", "data")
+FIG = os.path.join(HERE, "output", "figures")
 OUT = os.path.join(DAT, "exp51_cost_basis.json")
 os.makedirs(DAT, exist_ok=True)
 os.makedirs(FIG, exist_ok=True)
@@ -427,7 +429,7 @@ def old2d_all():
 
 def draw_figure(out, R5, R30):
     """Fig. 3: (a) measured reflection against the full-step cost; (b) core RMS."""
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 3.0))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 3.35))
     styles = {
         "ghost": ("0.35", "o", "ghost, $\\alpha=k_0$"),
         "tuned_ghost": ("C3", "s", "ghost, tuned $\\alpha=0.204k_0$"),
@@ -459,9 +461,6 @@ def draw_figure(out, R5, R30):
     a1.set_xticks([4, 5, 6, 7, 8, 9])
     a1.tick_params(labelsize=8.6)
     a1.grid(True, which="both", alpha=0.25)
-    a1.legend(fontsize=6.8, loc="upper right", ncol=2, framealpha=0.95,
-              borderpad=0.35, handlelength=1.4, columnspacing=0.9,
-              labelspacing=0.25)
 
     g = E41["equal_unknowns"]["N2080_5km"]
     labels = [("N2080_ghost", "ghost", "0.35"),
@@ -482,7 +481,11 @@ def draw_figure(out, R5, R30):
     a2.tick_params(axis="y", labelsize=8.6)
     a2.grid(alpha=0.25, axis="y")
     a2.set_ylim(0, 1.8)
-    fig.tight_layout(pad=0.4)
+    handles, labels = a1.get_legend_handles_labels()
+    fig.tight_layout(pad=0.4, rect=(0, 0.165, 1, 1))
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.0),
+               ncol=4, fontsize=7.0, frameon=False, handlelength=1.5,
+               columnspacing=1.3, labelspacing=0.3)
     fig.savefig(os.path.join(FIG, "exp51_cost_basis.png"), dpi=200,
                 bbox_inches="tight", facecolor="white")
     fig.savefig(os.path.join(FIG, "exp51_cost_basis.pdf"),
@@ -513,7 +516,8 @@ def main_driver():
                      "'y_sweep_only' are the corresponding blocks of the same "
                      "3-D march, all lines, both poles.  'isolated_lu' is one "
                      "line, one pole.  'old_2d' is the single-column "
-                     "PE2D/PE2DCAB march; PE2DCAB rebuilds its m-band matrix inside "
+                     "PE2D/PE2DCAB march that produced the old Table V "
+                     "numbers; PE2DCAB rebuilds its m-band matrix inside "
                      "every step, which is the construction overhead.  The "
                      "machine throttles under sustained load, so every "
                      "closure is measured in a fresh process."),

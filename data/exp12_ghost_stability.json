@@ -1,0 +1,60 @@
+{
+ "k0": 20.943951023931955,
+ "dx": 0.125,
+ "zmax": 300.0,
+ "nsteps": 100,
+ "theta_deg": 30.0,
+ "alpha_over_k0": 1.0,
+ "rows": [
+  {
+   "dz": 0.02,
+   "alpha_dz": 0.4188790204786391,
+   "ghost_fixed": 1.3839987547286816,
+   "ghost_legacy": 1304.1468057151524,
+   "cab4": 1.2025981104962544
+  },
+  {
+   "dz": 0.03,
+   "alpha_dz": 0.6283185307179586,
+   "ghost_fixed": 1.3920763656952093,
+   "ghost_legacy": 416262968.51097655,
+   "cab4": 1.2001452450340735
+  },
+  {
+   "dz": 0.04,
+   "alpha_dz": 0.8377580409572782,
+   "ghost_fixed": 1.3977992364208116,
+   "ghost_legacy": 76433196.78038886,
+   "cab4": 1.1973623556146775
+  },
+  {
+   "dz": 0.05,
+   "alpha_dz": 1.0471975511965979,
+   "ghost_fixed": 1.4064982996054372,
+   "ghost_legacy": 80.9663958916956,
+   "cab4": 1.1931403483580494
+  },
+  {
+   "dz": 0.08,
+   "alpha_dz": 1.6755160819145565,
+   "ghost_fixed": 1.436712792333166,
+   "ghost_legacy": 1.7797163536711806,
+   "cab4": 1.185031158292444
+  },
+  {
+   "dz": 0.1,
+   "alpha_dz": 2.0943951023931957,
+   "ghost_fixed": 1.3285354895292207,
+   "ghost_legacy": 1.7492231081262761,
+   "cab4": 1.6753504380622781
+  },
+  {
+   "dz": 0.25,
+   "alpha_dz": 5.235987755982989,
+   "ghost_fixed": 1.6493395448800368,
+   "ghost_legacy": 1.7186490588791383,
+   "cab4": 5.513997007497461
+  }
+ ],
+ "note": "unnormalised 30 deg plane wave, alpha = k0; a neutral row returns max|u| of order 1.  ghost_legacy records the zeroed-coupling storage (A[N-2,N-1] zeroed); ghost_fixed keeps it."
+}

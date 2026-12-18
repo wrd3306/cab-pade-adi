@@ -1,0 +1,108 @@
+{
+ "checks": [
+  {
+   "m": 2,
+   "Nz": 40,
+   "max_abs_matrix_diff": 5.551115123125783e-17,
+   "max_abs_solve_diff": 4.335559509131367e-16,
+   "legacy_max_abs_solve_diff": 6.052632925356749,
+   "mode_root_err": 9.65423761846582e-18,
+   "mode_generic_err": 4.3885418357208765e-17,
+   "rhs_defect_err": 1.0103182026100663e-16
+  },
+  {
+   "m": 2,
+   "Nz": 200,
+   "max_abs_matrix_diff": 0.0,
+   "max_abs_solve_diff": 4.965068306494546e-16,
+   "legacy_max_abs_solve_diff": 13.190940404588462,
+   "mode_root_err": 1.1215459723217368e-21,
+   "mode_generic_err": 2.193714050953576e-15,
+   "rhs_defect_err": 4.840211752374106e-15
+  },
+  {
+   "m": 3,
+   "Nz": 40,
+   "max_abs_matrix_diff": 0.0,
+   "max_abs_solve_diff": 4.577566798522237e-16,
+   "legacy_max_abs_solve_diff": 4.363291751927691,
+   "mode_root_err": 7.478583941703808e-17,
+   "mode_generic_err": 3.0059434353215456e-16,
+   "rhs_defect_err": 2.289982829267574e-16
+  },
+  {
+   "m": 3,
+   "Nz": 200,
+   "max_abs_matrix_diff": 1.1102230246251565e-16,
+   "max_abs_solve_diff": 4.965068306494546e-16,
+   "legacy_max_abs_solve_diff": 0.6053986348205304,
+   "mode_root_err": 7.689347184721871e-21,
+   "mode_generic_err": 5.591866666241005e-15,
+   "rhs_defect_err": 1.1525939647447945e-14
+  },
+  {
+   "m": 4,
+   "Nz": 40,
+   "max_abs_matrix_diff": 1.5700924586837752e-16,
+   "max_abs_solve_diff": 8.95090418262362e-16,
+   "legacy_max_abs_solve_diff": 4.446177305388802,
+   "mode_root_err": 6.14258474104422e-17,
+   "mode_generic_err": 2.0003033517475663e-16,
+   "rhs_defect_err": 3.0050454349799303e-16
+  },
+  {
+   "m": 4,
+   "Nz": 200,
+   "max_abs_matrix_diff": 1.1102230246251565e-16,
+   "max_abs_solve_diff": 7.021666937153402e-16,
+   "legacy_max_abs_solve_diff": 0.5492848054096294,
+   "mode_root_err": 1.21364946070777e-16,
+   "mode_generic_err": 9.781312925810895e-15,
+   "rhs_defect_err": 1.5551460647982518e-14
+  },
+  {
+   "m": 5,
+   "Nz": 40,
+   "max_abs_matrix_diff": 4.440892098500626e-16,
+   "max_abs_solve_diff": 2.5894628196555746e-15,
+   "legacy_max_abs_solve_diff": 4.019817474199797,
+   "mode_root_err": 2.300954605768195e-16,
+   "mode_generic_err": 6.476336632935515e-16,
+   "rhs_defect_err": 8.486527386956939e-16
+  },
+  {
+   "m": 5,
+   "Nz": 200,
+   "max_abs_matrix_diff": 4.577566798522237e-16,
+   "max_abs_solve_diff": 2.6737711109153337e-15,
+   "legacy_max_abs_solve_diff": 5.816303612236254,
+   "mode_root_err": 5.88837434042303e-17,
+   "mode_generic_err": 1.7500201690365225e-14,
+   "rhs_defect_err": 2.3111107026290265e-14
+  },
+  {
+   "m": 6,
+   "Nz": 40,
+   "max_abs_matrix_diff": 8.881784197001252e-16,
+   "max_abs_solve_diff": 1.94792734826355e-14,
+   "legacy_max_abs_solve_diff": 12.123584568383446,
+   "mode_root_err": 2.9171972234217234e-16,
+   "mode_generic_err": 1.3913401576071995e-15,
+   "rhs_defect_err": 1.2040743077484889e-15
+  },
+  {
+   "m": 6,
+   "Nz": 200,
+   "max_abs_matrix_diff": 2.220446049250313e-16,
+   "max_abs_solve_diff": 1.1916163935586911e-14,
+   "legacy_max_abs_solve_diff": 8.652853203141317,
+   "mode_root_err": 4.529960029377987e-18,
+   "mode_generic_err": 2.2609601225321407e-14,
+   "rhs_defect_err": 2.7220219858718033e-14
+  }
+ ],
+ "worst_solve_error": 1.94792734826355e-14,
+ "worst_mode_error": 2.2609601225321407e-14,
+ "legacy_error": 0.5492848054096294,
+ "note": "diagnostic assembly omits the +1 on the last-row diagonal; the canonical row uses ab[row(iN,iN),iN] = 1 + (-c1-2)*off"
+}

@@ -1,0 +1,9 @@
+{
+ "dz": 0.25,
+ "dx": 10.0,
+ "range_m": 50000.0,
+ "nsteps": 5000,
+ "single_domain_power_ratio": 0.778044445764086,
+ "odd_extended_power_ratio": 0.995218994764722,
+ "note": "power after 50 km divided by launched power, duct case of exp3"
+}

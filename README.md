@@ -215,4 +215,9 @@ archived release is available at <https://doi.org/10.5281/zenodo.25384439>.
 
 <https://doi.org/10.5281/zenodo.25384439> (release v1.0.0).  The repository and
 its SHA-256 manifest are fixed for this release; later changes are issued as
-new versions under the same concept DOI.
+new versions under the same concept DOI
+<https://doi.org/10.5281/zenodo.25384438>.  The Zenodo archive is split into
+three parts (code, data, figures); the three large raw field arrays
+(`data/exp49_fdfd_field.npz`, `data/exp23_fdfd_field.npz`,
+`data/exp32_fdfd_field.npz`) remain in this GitHub release and are not
+duplicated in the archive.

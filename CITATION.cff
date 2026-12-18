@@ -23,6 +23,7 @@ version: 1.0.0
 date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/wrd3306/cab-pade-adi"
+doi: "10.5281/zenodo.25384439"
 abstract: >-
   Solver package, experiment scripts, JSON records and figures for the study of
   one-sided radiation conditions in split-step Padé ADI parabolic-equation

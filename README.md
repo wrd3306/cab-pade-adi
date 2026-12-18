@@ -208,11 +208,11 @@ MIT; see `LICENSE`.
 
 ## Citation
 
-Cite the paper and this repository; `CITATION.cff` gives the metadata.  A DOI
-will be deposited on publication.
+Cite the paper and this repository; `CITATION.cff` gives the metadata.  The
+archived release is available at <https://doi.org/10.5281/zenodo.25384439>.
 
 ## DOI
 
-No DOI has been assigned yet.  A DOI will be deposited on publication; the
-repository and its SHA-256 manifest are stable, so the deposit will be
-unambiguous.
+<https://doi.org/10.5281/zenodo.25384439> (release v1.0.0).  The repository and
+its SHA-256 manifest are fixed for this release; later changes are issued as
+new versions under the same concept DOI.

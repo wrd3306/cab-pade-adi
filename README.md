@@ -27,7 +27,7 @@ tests_smoke.py       smoke tests of the solver core
 data/                JSON records, NPZ field arrays and NPY singular vectors
 figures/             PNG/PDF figures produced by the scripts
 LICENSE              MIT licence
-CITATION.cff         citation metadata (release 1.0.1)
+CITATION.cff         citation metadata (release 1.0.2)
 MANIFEST.sha256      SHA-256 of every file except the manifest itself
 requirements.txt     pinned environment
 ```
@@ -200,9 +200,11 @@ the manifest lines verifies individual entries.
 table, including the vector files used in the paper
 (`exp52_order_fit.pdf`, `exp22_cab_band.pdf`, `exp51_cost_basis.pdf`,
 `exp42_true3d_duct.pdf`, `exp53_duct_fields.pdf`).  The 600 dpi terrain map is
-`exp20_3d_terrain_cutcell_600.png`.  Release v1.0.1 re-renders the nine
-manuscript figures at the journal lettering size; the data, scripts and all
-quoted numbers are unchanged from v1.0.0.
+`exp20_3d_terrain_cutcell_600.png`.  Release v1.0.1 re-rendered the nine
+manuscript figures at the journal lettering size; release v1.0.2 moves the
+Fig. 1(b) legend clear of the curves and distinguishes the cap-80 and
+cap-100 markers in Fig. 2(a).  These are presentation-only changes; the data,
+scripts and all quoted numbers are unchanged from v1.0.0.
 
 ## License
 
@@ -212,12 +214,13 @@ MIT; see `LICENSE`.
 
 Cite the paper and this repository; `CITATION.cff` gives the metadata.  The
 archived releases are available under the concept DOI
-<https://doi.org/10.5281/zenodo.25384438> (latest: release v1.0.1).
+<https://doi.org/10.5281/zenodo.25384438> (latest: release v1.0.2).
 
 ## DOI
 
 Concept DOI (all versions): <https://doi.org/10.5281/zenodo.25384438>.
-Release v1.0.1: <https://doi.org/10.5281/zenodo.25476602>; release v1.0.0:
+Release v1.0.2: <https://doi.org/10.5281/zenodo.25478277>; release v1.0.1:
+<https://doi.org/10.5281/zenodo.25476602>; release v1.0.0:
 <https://doi.org/10.5281/zenodo.25384439>.  The repository and its SHA-256
 manifest are fixed at each release; later changes are issued as new versions
 under the same concept DOI.  The Zenodo archive is split into three parts

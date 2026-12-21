@@ -19,11 +19,11 @@ authors:
     given-names: Xingning
     affiliation: "School of Electronic and Electrical Engineering, Ningxia University, Yinchuan, People's Republic of China"
     orcid: "https://orcid.org/0000-0002-2791-1408"
-version: 1.0.0
-date-released: 2026-12-18
+version: 1.0.1
+date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/wrd3306/cab-pade-adi"
-doi: "10.5281/zenodo.25384439"
+doi: "10.5281/zenodo.25476602"
 abstract: >-
   Solver package, experiment scripts, JSON records and figures for the study of
   one-sided radiation conditions in split-step Padé ADI parabolic-equation
